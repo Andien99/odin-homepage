@@ -10,14 +10,16 @@ body {
 }
 
 .content {
-  max-width: 800px;
+  max-width: 1000px;
 }
 
 .profile-pic > img {
-  max-width: 350px;
-  height: auto;
+  width: 350px;
+  height: 350px;
   flex-shrink: 1; /* Allow image to shrink */
   box-shadow: 3px 3px rgba(0, 0, 0, 0.1);
+  object-fit: cover;
+  object-position: top;
 }
 
 .profile-pic {
@@ -56,11 +58,12 @@ header {
 .background {
   background-color: rgb(144 200 237);
   width: 100vw;
-  height: 50%;
+  height: 600px;
   position: absolute;
   z-index: -1;
-  transform: skewY(-10deg) translateY(-40%);
+  transform: skewY(-10deg) translateY(-45%);
   box-shadow: 3px 3px rgba(0, 0, 0, 0.1);
+  top: 0;
 }
 
 .info > div {
@@ -69,6 +72,58 @@ header {
   padding-left: 1em;
   padding: 1em;
 }
+
+/* Project container stylings */
+
+.my-work-container {
+  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 300px);
+  gap: 1.2em;
+}
+
+.project-container {
+  box-shadow: 3px 3px rgba(0, 0, 0, 0.1);
+  width: 300px;
+  background-color: white;
+}
+
+.project-container > div {
+  padding: 0 1em 1em 1em;
+}
+
+.project-container > div > p {
+  margin-top: 0px;
+}
+
+.project-image {
+  max-width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.logo {
+  max-width: 24px;
+}
+
+h2 {
+  font-size: 2em;
+}
+
+.project-label {
+  display: flex;
+  justify-content: space-between;
+  max-width: 100%;
+}
+
+.project-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  min-width: 20%;
+}
+/* Media Query settings */
 
 @media ((max-width: 890px) and (min-width: 720px)) {
   .about-me {
@@ -94,14 +149,6 @@ header {
     align-self: auto;
     transform: scale(1.5) translateX(90%);
   }
-
-  .background {
-    width: 100vw;
-    height: 55%;
-    position: absolute;
-    z-index: -1;
-    transform: skewY(-10deg) translateY(-40%);
-  }
 }
 
 @media (max-width: 720px) {
@@ -113,18 +160,11 @@ header {
     gap: 1em;
   }
 
-  .profile-pic {
+  .info > div {
+    box-shadow: none;
   }
 
   header {
     text-align: center;
-  }
-
-  .background {
-    width: 100vw;
-    height: 60%;
-    position: absolute;
-    z-index: -1;
-    transform: skewY(-10deg) translateY(-40%);
   }
 }
